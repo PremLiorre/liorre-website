@@ -62,11 +62,14 @@ export default function ProductCard({ product }: { product: Product }) {
               <>
                 <Stars rating={rating.average} />
                 <span>
-                  {rating.average} ({rating.count})
+                  {rating.average.toFixed(1)} ({rating.count})
                 </span>
               </>
             ) : (
-              <span>No reviews yet</span>
+              <>
+                <Stars rating={0} />
+                <span>No reviews yet</span>
+              </>
             )}
           </div>
 

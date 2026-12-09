@@ -16,7 +16,8 @@ import {
   getProduct,
   products,
 } from "@/lib/products";
-import { ratingFor, reviews } from "@/lib/reviews";
+import ProductReviews from "@/components/ProductReviews";
+import { ratingFor, reviewsFor } from "@/lib/reviews";
 import { SITE, formatPrice } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -40,7 +41,7 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
   if (!product) notFound();
 
   const rating = ratingFor(product.slug);
-  const productReviews = reviews.filter((r) => r.productSlug === product.slug);
+  const productReviews = reviewsFor(product.slug);
   const related = products.filter((p) => p.slug !== product.slug && p.fit === product.fit).slice(0, 3);
 
   return (
@@ -61,6 +62,22 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
             price: product.price,
             availability: product.outOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
           },
+          ...(rating && {
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: rating.average,
+              reviewCount: rating.count,
+              bestRating: 5,
+              worstRating: 1,
+            },
+            review: productReviews.slice(0, 10).map((r) => ({
+              "@type": "Review",
+              author: { "@type": "Person", name: r.name },
+              reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
+              reviewBody: r.text,
+              ...(r.date && { datePublished: r.date }),
+            })),
+          }),
         }}
       />
       <nav className="text-sm text-gray-500 mb-6">
@@ -97,16 +114,17 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
 
           <div className="mt-3 flex items-center gap-2 text-gray-500">
             {rating ? (
-              <>
+              <a href="#reviews" className="flex items-center gap-2 hover:text-black">
                 <Stars rating={rating.average} />
-                <span>
-                  {rating.average} · {rating.count} review{rating.count > 1 ? "s" : ""}
+                <span className="underline-offset-2 hover:underline">
+                  {rating.average.toFixed(1)} · {rating.count} review{rating.count > 1 ? "s" : ""}
                 </span>
-              </>
+              </a>
             ) : (
-              <Link href="/#feedback" className="hover:text-black underline">
-                Be the first to review
-              </Link>
+              <a href="#reviews" className="flex items-center gap-2 hover:text-black">
+                <Stars rating={0} />
+                <span className="underline underline-offset-2">Be the first to review</span>
+              </a>
             )}
           </div>
 
@@ -202,23 +220,7 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
         </div>
       </div>
 
-      {productReviews.length > 0 && (
-        <section className="mt-16">
-          <h2 className="text-2xl font-bold mb-6">Customer Reviews</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {productReviews.map((r, i) => (
-              <figure key={i} className="bg-gray-50 rounded-3xl p-6">
-                <Stars rating={r.rating} />
-                <blockquote className="mt-3 text-gray-700">“{r.text}”</blockquote>
-                <figcaption className="mt-4 text-sm text-gray-500">
-                  <span className="font-semibold text-black">{r.name}</span>
-                  {r.city && `, ${r.city}`}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
+      <ProductReviews slug={product.slug} name={product.name} />
 
       {related.length > 0 && (
         <section className="mt-16 sm:mt-24">
