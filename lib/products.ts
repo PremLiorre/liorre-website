@@ -69,6 +69,17 @@ const CARE = { label: "Care", value: "Machine wash cold, inside out; dry in shad
 const PAIRS_OVERSIZED = { label: "Versatility", value: "Easy to pair with jeans, cargos, or shorts" };
 const PAIRS_REGULAR = { label: "Versatility", value: "Easy to pair with jeans, chinos, or cargos" };
 
+const poloSpecs = [
+  { label: "Fit", value: "Regular fit polo" },
+  { label: "Fabric", value: "Premium cotton piqué — breathable, durable weave, holds its shape" },
+  { label: "Details", value: "Gold embroidered logo, ribbed collar and cuffs, 3-button placket" },
+  SIZE_RANGE,
+];
+const POLO_FIT = { label: "Fit", value: "Classic regular-fit polo" };
+const PAIRS_POLO = { label: "Versatility", value: "Easy to pair with chinos, jeans, or shorts" };
+// All polos: launch offer ₹799 (MRP ₹1299, 38% off), in stock.
+const POLO_OFFER = { price: 799, mrp: 1299, discountPercent: 38, isNew: true, launchOffer: true, showCare: true };
+
 export const products: Product[] = [
   {
     slug: "lost-in-kyoto",
@@ -295,38 +306,58 @@ export const products: Product[] = [
     launchOffer: true,
   },
   {
-    slug: "polo-navy",
-    name: "Polo — Navy Blue",
-    fit: "Polo",
-    color: "Navy Blue",
-    outOfStock: true,
-    price: 799,
-    images: ["/polo-blue.jpg"],
-    intro: "Premium polo t-shirt with embroidered Liorre branding.",
-    highlights: [],
-    specs: [
-      { label: "Fit", value: "Regular fit polo" },
-      { label: "Fabric", value: "Cotton blend pique" },
-      { label: "Details", value: "Embroidered logo, ribbed collar" },
-      { label: "Care", value: "Cold machine wash" },
-    ],
-  },
-  {
-    slug: "polo-sage",
+    slug: "polo-sage-green",
     name: "Polo — Sage Green",
     fit: "Polo",
     color: "Sage Green",
-    outOfStock: true,
-    price: 799,
-    images: ["/polo-green.jpg"],
-    intro: "Modern premium polo crafted for everyday elegance and comfort.",
-    highlights: [],
-    specs: [
-      { label: "Fit", value: "Regular fit polo" },
-      { label: "Fabric", value: "Cotton blend pique" },
-      { label: "Details", value: "Embroidered logo, ribbed collar" },
-      { label: "Care", value: "Cold machine wash" },
+    ...POLO_OFFER,
+    images: [1, 2, 3, 4, 5].map((n) => `/products/polo-sage-green-${n}.jpg`),
+    intro:
+      "Inspired by the calm of nature and the ease of a slow morning, this polo pairs a soft, earthy sage tone with a gold embroidered Liorre logo on premium cotton piqué. The Sage Green Polo is made for those who like their style calm, confident, and ready for any part of the day.",
+    highlights: [
+      POLO_FIT,
+      { label: "Style", value: "Gold embroidered Liorre chest logo, ribbed collar and cuffs" },
+      { label: "Look", value: "Muted sage tone for smart-casual everyday wear" },
+      PAIRS_POLO,
+      CARE,
     ],
+    specs: poloSpecs,
+  },
+  {
+    slug: "polo-cobalt-blue",
+    name: "Polo — Cobalt Blue",
+    fit: "Polo",
+    color: "Cobalt Blue",
+    ...POLO_OFFER,
+    images: [1, 2, 3, 4, 5].map((n) => `/products/polo-cobalt-blue-${n}.jpg`),
+    intro:
+      "Bold colour meets clean lines. This polo brings a vivid, confident cobalt shade to a timeless silhouette, finished in premium cotton piqué with a gold embroidered Liorre logo. The Cobalt Blue Polo is made for those who like to stand out without trying too hard.",
+    highlights: [
+      POLO_FIT,
+      { label: "Style", value: "Gold embroidered Liorre chest logo, ribbed collar and cuffs" },
+      { label: "Look", value: "Vivid cobalt tone for a sharp, standout look" },
+      PAIRS_POLO,
+      CARE,
+    ],
+    specs: poloSpecs,
+  },
+  {
+    slug: "polo-charcoal-grey",
+    name: "Polo — Charcoal Grey",
+    fit: "Polo",
+    color: "Charcoal Grey",
+    ...POLO_OFFER,
+    images: [1, 2, 3, 4, 5].map((n) => `/products/polo-charcoal-grey-${n}.jpg`),
+    intro:
+      "Understated and endlessly versatile, this polo combines a deep charcoal tone with a gold embroidered Liorre logo on premium cotton piqué, moving easily from workdays to weekends. The Charcoal Grey Polo is made for those who value quiet confidence and everyday polish.",
+    highlights: [
+      POLO_FIT,
+      { label: "Style", value: "Gold embroidered Liorre chest logo, ribbed collar and cuffs" },
+      { label: "Look", value: "Deep charcoal tone, refined and easy to style" },
+      PAIRS_POLO,
+      CARE,
+    ],
+    specs: poloSpecs,
   },
 ];
 

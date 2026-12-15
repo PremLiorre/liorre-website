@@ -35,10 +35,13 @@ const COLOURS: Record<string, string[]> = {
   grape: ["grape"],
   purple: ["grape"],
   brown: ["grape"],
-  navy: ["navy"],
-  blue: ["navy"],
-  grey: ["lava", "black"],
-  gray: ["lava", "black"],
+  navy: ["navy", "cobalt"],
+  blue: ["navy", "cobalt"],
+  cobalt: ["cobalt"],
+  royal: ["cobalt"],
+  grey: ["grey", "lava", "black"],
+  gray: ["grey", "lava", "black"],
+  charcoal: ["charcoal"],
   lava: ["lava"],
 };
 
