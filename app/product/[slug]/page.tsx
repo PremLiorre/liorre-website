@@ -162,7 +162,11 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
 
           <div className="mt-10">
             <h2 className="text-xl font-bold uppercase tracking-wide">
-              {product.highlights.length > 0 ? `${product.name} — ${product.fit} T-Shirt` : "Description"}
+              {product.highlights.length === 0
+                ? "Description"
+                : product.fit === "Polo"
+                  ? `${product.color} — Polo T-Shirt`
+                  : `${product.name} — ${product.fit} T-Shirt`}
             </h2>
             <p className="mt-4 text-gray-600 leading-7">{product.intro}</p>
             {product.highlights.length > 0 && (
